@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+
+# Node / Frontend
+node_modules/
+dist/
+build/
+.parcel-cache/
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.DS_Store
+.vscode/
+
+# Alembic
+backend/alembic/versions/*.pyc
+backend/alembic/versions/__pycache__/

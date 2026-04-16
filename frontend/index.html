@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Insurance Analytics Control Center</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">Nteesh Analytics</div>
+        <p class="brand-subtitle">Enterprise Data Console</p>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" data-view="overview">Overview</button>
+        <button class="nav-btn" data-view="explorer">Data Explorer</button>
+        <button class="nav-btn" data-view="operations">Operations</button>
+      </nav>
+      <div class="sidebar-meta">
+        <div id="sidebarDbName">Database: Nteesh</div>
+        <div id="lastUpdated">Last update: --</div>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div>
+          <h1>Insurance Analytics Control Center</h1>
+          <p class="muted" id="topbarSubtitle">Backend operational dashboard</p>
+        </div>
+        <div class="topbar-actions">
+          <div id="healthBadge" class="badge">Checking backend...</div>
+          <button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+        </div>
+      </header>
+
+      <main class="container">
+        <section id="view-overview" class="view active">
+          <div class="section-header">
+            <h2>Executive KPIs</h2>
+            <span class="muted">Live from MongoDB</span>
+          </div>
+          <div id="kpiGrid" class="kpi-grid"></div>
+
+          <div class="two-col-grid">
+            <article class="panel">
+              <div class="section-header">
+                <h3>Collection Footprint</h3>
+                <span class="muted">records by domain</span>
+              </div>
+              <div id="collectionCards" class="collection-cards"></div>
+            </article>
+
+            <article class="panel">
+              <div class="section-header">
+                <h3>Premium Trend (sample)</h3>
+                <span class="muted">last 12 daily points</span>
+              </div>
+              <div id="metricsBars" class="metrics-bars"></div>
+            </article>
+          </div>
+
+          <div class="three-col-grid">
+            <article class="panel">
+              <div class="section-header">
+                <h3>Claims by Status</h3>
+                <span class="muted">from claims collection</span>
+              </div>
+              <div id="claimsStatusChart" class="category-chart"></div>
+            </article>
+
+            <article class="panel">
+              <div class="section-header">
+                <h3>Policies by Type</h3>
+                <span class="muted">from policies collection</span>
+              </div>
+              <div id="policyTypeChart" class="category-chart"></div>
+            </article>
+
+            <article class="panel">
+              <div class="section-header">
+                <h3>Tickets by Category</h3>
+                <span class="muted">from support_tickets</span>
+              </div>
+              <div id="ticketCategoryChart" class="category-chart"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="view-explorer" class="view">
+          <div class="section-header">
+            <h2>Data Explorer</h2>
+            <span class="muted">Search, paginate, and export</span>
+          </div>
+
+          <div class="controls enterprise-controls">
+            <label>
+              Collection
+              <select id="collectionSelect"></select>
+            </label>
+            <label>
+              Pull limit
+              <input id="limitInput" type="number" min="1" max="500" value="200" />
+            </label>
+            <label class="grow">
+              Search
+              <input id="searchInput" type="text" placeholder="Search any field..." />
+            </label>
+            <button id="loadBtn" class="btn">Load data</button>
+            <button id="exportBtn" class="btn btn-secondary">Export CSV</button>
+          </div>
+
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="table">Table</button>
+            <button class="tab-btn" data-tab="json">JSON Preview</button>
+          </div>
+
+          <p id="resultInfo" class="muted"></p>
+
+          <div id="tab-table" class="tab-content active">
+            <div class="table-wrap">
+              <table>
+                <thead id="recordsHead"></thead>
+                <tbody id="recordsBody"></tbody>
+              </table>
+            </div>
+            <div class="pagination">
+              <button id="prevPageBtn" class="btn btn-secondary">Previous</button>
+              <span id="pageInfo" class="muted">Page 1 of 1</span>
+              <button id="nextPageBtn" class="btn btn-secondary">Next</button>
+            </div>
+          </div>
+
+          <div id="tab-json" class="tab-content">
+            <pre id="jsonPreview" class="json-preview">[]</pre>
+          </div>
+        </section>
+
+        <section id="view-operations" class="view">
+          <div class="section-header">
+            <h2>Operations</h2>
+            <span class="muted">Runtime health + endpoint contracts</span>
+          </div>
+
+          <div class="ops-grid">
+            <article class="panel">
+              <h3>Service Health</h3>
+              <ul class="status-list">
+                <li>Backend API: <strong id="opsBackendStatus">--</strong></li>
+                <li>MongoDB Connection: <strong id="opsDbStatus">--</strong></li>
+                <li>Collection Domains: <strong id="opsCollectionCount">--</strong></li>
+              </ul>
+            </article>
+
+            <article class="panel">
+              <h3>Endpoint Catalog</h3>
+              <ul class="endpoint-list">
+                <li><code>GET /api/v1/health</code></li>
+                <li><code>GET /api/v1/records/collections</code></li>
+                <li><code>GET /api/v1/records/dashboard/kpis</code></li>
+                <li><code>GET /api/v1/records/dashboard/overview</code></li>
+                <li><code>GET /api/v1/records/{collection}?limit=...</code></li>
+              </ul>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
