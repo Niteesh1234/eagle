@@ -15,10 +15,8 @@
       <nav class="nav">
         <button class="nav-btn active" data-view="overview">Overview</button>
         <button class="nav-btn" data-view="explorer">Data Explorer</button>
-        <button class="nav-btn" data-view="operations">Operations</button>
       </nav>
       <div class="sidebar-meta">
-        <div id="sidebarDbName">Database: Nteesh</div>
         <div id="lastUpdated">Last update: --</div>
       </div>
     </aside>
@@ -27,7 +25,7 @@
       <header class="topbar">
         <div>
           <h1>Insurance Analytics Control Center</h1>
-          <p class="muted" id="topbarSubtitle">Backend operational dashboard</p>
+          <p class="muted" id="topbarSubtitle">Analytics dashboard</p>
         </div>
         <div class="topbar-actions">
           <div id="healthBadge" class="badge">Checking backend...</div>
@@ -137,34 +135,6 @@
           </div>
         </section>
 
-        <section id="view-operations" class="view">
-          <div class="section-header">
-            <h2>Operations</h2>
-            <span class="muted">Runtime health + endpoint contracts</span>
-          </div>
-
-          <div class="ops-grid">
-            <article class="panel">
-              <h3>Service Health</h3>
-              <ul class="status-list">
-                <li>Backend API: <strong id="opsBackendStatus">--</strong></li>
-                <li>MongoDB Connection: <strong id="opsDbStatus">--</strong></li>
-                <li>Collection Domains: <strong id="opsCollectionCount">--</strong></li>
-              </ul>
-            </article>
-
-            <article class="panel">
-              <h3>Endpoint Catalog</h3>
-              <ul class="endpoint-list">
-                <li><code>GET /api/v1/health</code></li>
-                <li><code>GET /api/v1/records/collections</code></li>
-                <li><code>GET /api/v1/records/dashboard/kpis</code></li>
-                <li><code>GET /api/v1/records/dashboard/overview</code></li>
-                <li><code>GET /api/v1/records/{collection}?limit=...</code></li>
-              </ul>
-            </article>
-          </div>
-        </section>
       </main>
     </div>
 

@@ -7,7 +7,6 @@ const metricsBars = document.getElementById("metricsBars");
 const claimsStatusChart = document.getElementById("claimsStatusChart");
 const policyTypeChart = document.getElementById("policyTypeChart");
 const ticketCategoryChart = document.getElementById("ticketCategoryChart");
-const sidebarDbName = document.getElementById("sidebarDbName");
 const lastUpdated = document.getElementById("lastUpdated");
 const topbarSubtitle = document.getElementById("topbarSubtitle");
 const refreshBtn = document.getElementById("refreshBtn");
@@ -24,10 +23,6 @@ const jsonPreview = document.getElementById("jsonPreview");
 const prevPageBtn = document.getElementById("prevPageBtn");
 const nextPageBtn = document.getElementById("nextPageBtn");
 const pageInfo = document.getElementById("pageInfo");
-
-const opsBackendStatus = document.getElementById("opsBackendStatus");
-const opsDbStatus = document.getElementById("opsDbStatus");
-const opsCollectionCount = document.getElementById("opsCollectionCount");
 
 const navButtons = Array.from(document.querySelectorAll(".nav-btn"));
 const views = Array.from(document.querySelectorAll(".view"));
@@ -72,13 +67,6 @@ function setHealthBadge(connected) {
     healthBadge.classList.add("bad");
     healthBadge.textContent = "Disconnected";
   }
-}
-
-function updateOpsPanel() {
-  const connected = Boolean(state.health?.database_connected);
-  opsBackendStatus.textContent = connected ? "Online" : "Offline";
-  opsDbStatus.textContent = connected ? "Connected" : "Disconnected";
-  opsCollectionCount.textContent = numberFmt.format(Object.keys(state.collections).length);
 }
 
 function updateLastUpdated() {
@@ -356,10 +344,8 @@ function setView(viewName) {
   views.forEach((view) => view.classList.toggle("active", view.id === `view-${viewName}`));
   topbarSubtitle.textContent =
     viewName === "overview"
-      ? "Backend operational dashboard"
-      : viewName === "explorer"
-        ? "Interactive record analysis"
-        : "Runtime and API diagnostics";
+      ? "Analytics dashboard"
+      : "Interactive record analysis";
 }
 
 function setTab(tabName) {
@@ -382,8 +368,6 @@ async function refreshAll() {
     state.collections = collections.counts || {};
 
     setHealthBadge(Boolean(health.database_connected));
-    sidebarDbName.textContent = `Database: ${kpis.database || "N/A"}`;
-    updateOpsPanel();
     updateLastUpdated();
 
     renderKpis(kpis);
@@ -397,8 +381,6 @@ async function refreshAll() {
     }
   } catch (error) {
     setHealthBadge(false);
-    opsBackendStatus.textContent = "Error";
-    opsDbStatus.textContent = "Unknown";
     resultInfo.textContent = `Failed to refresh data: ${error.message}`;
   }
 }
