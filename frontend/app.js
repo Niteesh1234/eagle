@@ -7,6 +7,7 @@ const metricsBars = document.getElementById("metricsBars");
 const claimsStatusChart = document.getElementById("claimsStatusChart");
 const policyTypeChart = document.getElementById("policyTypeChart");
 const ticketCategoryChart = document.getElementById("ticketCategoryChart");
+const claimsPieChart = document.getElementById("claimsPieChart");
 const lastUpdated = document.getElementById("lastUpdated");
 const topbarSubtitle = document.getElementById("topbarSubtitle");
 const refreshBtn = document.getElementById("refreshBtn");
@@ -199,6 +200,58 @@ function renderCategoryChart(targetEl, categoryMap) {
   }
 }
 
+function renderPieChart(targetEl, categoryMap) {
+  targetEl.innerHTML = "";
+  const entries = Object.entries(categoryMap || {}).sort((a, b) => b[1] - a[1]).slice(0, 6);
+
+  if (!entries.length) {
+    targetEl.textContent = "No pie chart data available";
+    return;
+  }
+
+  const total = entries.reduce((sum, [, value]) => sum + value, 0) || 1;
+  const colors = ["#2563eb", "#0ea5e9", "#14b8a6", "#f59e0b", "#ef4444", "#8b5cf6"];
+
+  let currentAngle = 0;
+  const stops = [];
+
+  entries.forEach(([, value], index) => {
+    const percent = (value / total) * 100;
+    const color = colors[index % colors.length];
+    stops.push(`${color} ${currentAngle}% ${currentAngle + percent}%`);
+    currentAngle += percent;
+  });
+
+  const pie = document.createElement("div");
+  pie.className = "pie-chart";
+  pie.style.background = `conic-gradient(${stops.join(", ")})`;
+
+  const legend = document.createElement("div");
+  legend.className = "pie-legend";
+
+  entries.forEach(([label, value], index) => {
+    const item = document.createElement("div");
+    item.className = "pie-legend-item";
+
+    const swatch = document.createElement("div");
+    swatch.className = "pie-swatch";
+    swatch.style.background = colors[index % colors.length];
+
+    const labelEl = document.createElement("div");
+    labelEl.className = "pie-label";
+    labelEl.textContent = label;
+
+    const valueEl = document.createElement("div");
+    valueEl.className = "pie-value";
+    valueEl.textContent = `${Math.round((value / total) * 100)}%`;
+
+    item.append(swatch, labelEl, valueEl);
+    legend.appendChild(item);
+  });
+
+  targetEl.append(pie, legend);
+}
+
 async function loadCategoryCharts() {
   const [claimsRes, policiesRes, ticketsRes] = await Promise.all([
     fetchJson(`${API_BASE}/records/claims?limit=500`),
@@ -213,6 +266,7 @@ async function loadCategoryCharts() {
   renderCategoryChart(claimsStatusChart, claimsMap);
   renderCategoryChart(policyTypeChart, policiesMap);
   renderCategoryChart(ticketCategoryChart, ticketsMap);
+  renderPieChart(claimsPieChart, claimsMap);
 }
 
 function renderCollectionOptions(collections) {
